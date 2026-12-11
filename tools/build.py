@@ -48,6 +48,12 @@ def ver(path):
     return hashlib.md5(open(path, "rb").read()).hexdigest()[:8]
 
 
+AUTHOR_IMG = (f'<span class="bird-anim" role="img" aria-label="{e(work["author_portrait_alt"])}"><span class="bird-move">'
+              f'<img src="images/work/author-portrait.webp" alt=""><img class="bird-blink" src="images/work/author-portrait-blink.webp" alt=""></span></span>'
+              if os.path.exists("images/work/author-portrait-blink.webp") else
+              f'<img src="images/work/author-portrait.webp" alt="{e(work["author_portrait_alt"])}">')
+
+
 def img(base):
     """拡張子なしのパスから、実在する画像（webp優先）のパスを返す"""
     for ext in ("webp", "jpg", "png"):
@@ -185,7 +191,7 @@ def index_page():
 <nav class="jp-tabs" aria-label="作品メニュー"><button class="jp-tab active" data-tab="episodes">話</button><button class="jp-tab" data-tab="volumes">コミックス</button><button class="jp-tab" data-tab="about">作品情報</button></nav>
 <section id="episodes" class="jp-panel active" data-per-range="{PER_RANGE}"><div class="episode-sort-header"><span>全{n_ep}話</span><div class="sort-switch"><button type="button" class="sort-btn active" data-sort="episode" data-order="asc">1話から</button><span>|</span><button type="button" class="sort-btn" data-sort="episode" data-order="desc">最新話から</button></div></div>{ranges}<a class="latest-link" href="episodes/episode{last["no"]:02d}.html">最新話 第{last["no"]}話を読む</a><div class="episode-list">{rows}</div></section>
 <section id="volumes" class="jp-panel"><div class="comics-header"><span>全{n_vol}巻</span><div class="sort-switch"><button type="button" class="sort-btn active" data-sort="volume" data-order="asc">1巻から</button><span>|</span><button type="button" class="sort-btn" data-sort="volume" data-order="desc">最新巻から</button></div></div><a class="latest-link" href="volumes/volume{volumes[-1]["no"]:02d}.html">最新巻 第{volumes[-1]["no"]}巻を読む</a><div class="volume-list">{tiles}</div></section>
-<section id="about" class="jp-panel info-panel"><div class="work-intro"><div class="work-catch">{e(TITLE)}</div>{SUMMARY_HTML}<div class="author-profile"><img src="{img("images/work/author-portrait")}" alt="{e(work["author_portrait_alt"])}"><div><span>作者</span><strong>{e(work["author"])}</strong></div></div></div>{characters_html()}{illus_html}{related_html}</section>
+<section id="about" class="jp-panel info-panel"><div class="work-intro"><div class="work-catch">{e(TITLE)}</div>{SUMMARY_HTML}<div class="author-profile">{AUTHOR_IMG}<div><span>作者</span><strong>{e(work["author"])}</strong></div></div></div>{characters_html()}{illus_html}{related_html}</section>
 </div><footer>{e(site["copyright"])}{footer_link}</footer>
 <script src="js/top.js?v={V_TOP}"></script></body></html>
 '''
