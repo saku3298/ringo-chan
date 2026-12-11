@@ -226,3 +226,24 @@ a.char-cameo:hover{border-color:#18aaf5;background:#fff}
 @keyframes bird-blink{0%,92%{opacity:0}93%,96%{opacity:1}97%,100%{opacity:0}}
 @keyframes bird-tilt{0%,40%{transform:scale(1.16) rotate(0) translateY(0)}44%{transform:scale(1.16) rotate(0) translateY(-4px)}48%{transform:scale(1.16) rotate(0) translateY(0)}52%{transform:scale(1.16) rotate(0) translateY(-3px)}56%,60%{transform:scale(1.16) rotate(0) translateY(0)}66%,78%{transform:scale(1.16) rotate(10deg) translateY(0)}84%,100%{transform:scale(1.16) rotate(0) translateY(0)}}
 @media(prefers-reduced-motion:reduce){.bird-move,.bird-blink{animation:none}}
+/* りんごちゃんがトップ画像の下から顔を出す（リアルりんごちゃん2枚：ふだん→ムキッ） */
+.jp-hero-right{position:relative;overflow:hidden}
+.ringo-peek{position:absolute;right:6px;bottom:0;width:200px;aspect-ratio:1;padding:0;border:0;background:none;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ringo-peek:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.rp-mover{position:absolute;inset:0;display:block;transform:translateY(73%)}
+.rp-fig{position:absolute;inset:0;display:block;transform-origin:50% 100%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.rp-fig img{position:absolute;inset:0;width:100%;height:100%}
+.rp-flex{opacity:0}
+.rp-rays{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform-origin:50% 62%}
+.ringo-peek.play .rp-mover{animation:rp-rise 4.8s ease-in-out both}
+.ringo-peek.play .rp-fig{animation:rp-act 4.8s ease-in-out both}
+.ringo-peek.play .rp-down{animation:rp-down 4.8s steps(1,end) both}
+.ringo-peek.play .rp-flex{animation:rp-flex 4.8s steps(1,end) both}
+.ringo-peek.play .rp-rays{animation:rp-rays 4.8s ease-out both}
+@keyframes rp-rise{0%{transform:translateY(100%)}8%{transform:translateY(44%)}11%{transform:translateY(54%)}13%,36%{transform:translateY(51%)}41%{transform:translateY(-4%)}44%,78%{transform:translateY(0)}90%{transform:translateY(77%)}94%,100%{transform:translateY(73%)}}
+@keyframes rp-act{0%,14%{transform:rotate(0)}18%,22%{transform:rotate(-8deg)}27%,31%{transform:rotate(8deg)}35%,46%{transform:rotate(0) scale(1)}48%{transform:scale(1.06)}50%{transform:scale(1.04) translateX(-3px)}52%{transform:scale(1.05) translateX(3px)}54%{transform:scale(1.04) translateX(-2px)}56%{transform:scale(1.05) translateX(2px)}58%,74%{transform:scale(1.04)}80%,100%{transform:rotate(0) scale(1)}}
+@keyframes rp-down{0%{opacity:1}47%{opacity:0}80%,100%{opacity:1}}
+@keyframes rp-flex{0%{opacity:0}47%{opacity:1}80%,100%{opacity:0}}
+@keyframes rp-rays{0%,46%{opacity:0;transform:scale(.4) rotate(0)}53%{opacity:1;transform:scale(1.05) rotate(4deg)}74%{opacity:1;transform:scale(1) rotate(14deg)}80%,100%{opacity:0;transform:scale(1.1) rotate(18deg)}}
+@media(max-width:600px){.ringo-peek{width:104px;right:2px}}
+@media(prefers-reduced-motion:reduce){.ringo-peek.play *{animation:none!important}}

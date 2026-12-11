@@ -48,6 +48,14 @@ def ver(path):
     return hashlib.md5(open(path, "rb").read()).hexdigest()[:8]
 
 
+# りんごちゃんが顔を出すアニメーション（リアルりんごちゃん：ringo-real-down / ringo-real-flex の2枚）
+RAYS_SVG = '''<svg class="rp-rays" viewBox="0 0 240 240" aria-hidden="true"><defs><radialGradient id="rp-rayfade" cx="120" cy="150" r="112" gradientUnits="userSpaceOnUse"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="rp-raymask" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="url(#rp-rayfade)"/></mask><filter id="rp-wob"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs><g mask="url(#rp-raymask)" filter="url(#rp-wob)" opacity=".75"><path d="M120 150 L-29 171 L-30 154 Z" fill="#e2483d"/><path d="M120 150 L-30 140 L-27 123 Z" fill="#f2c335"/><path d="M120 150 L-24 109 L-19 93 Z" fill="#e2483d"/><path d="M120 150 L-12 80 L-4 65 Z" fill="#f2c335"/><path d="M120 150 L5 54 L17 41 Z" fill="#e2483d"/><path d="M120 150 L28 32 L42 22 Z" fill="#f2c335"/><path d="M120 150 L54 15 L70 9 Z" fill="#e2483d"/><path d="M120 150 L84 4 L100 1 Z" fill="#f2c335"/><path d="M120 150 L115 0 L132 0 Z" fill="#e2483d"/><path d="M120 150 L146 2 L163 6 Z" fill="#f2c335"/><path d="M120 150 L176 11 L192 18 Z" fill="#e2483d"/><path d="M120 150 L204 26 L217 36 Z" fill="#f2c335"/><path d="M120 150 L228 46 L239 59 Z" fill="#e2483d"/><path d="M120 150 L247 71 L255 85 Z" fill="#f2c335"/><path d="M120 150 L261 99 L266 115 Z" fill="#e2483d"/><path d="M120 150 L269 129 L270 146 Z" fill="#f2c335"/></g></svg>'''
+PEEK_HTML = ('<button type="button" class="ringo-peek" aria-label="りんごちゃん（タップするともう一度出てくる）">'
+             '<span class="rp-mover">' + RAYS_SVG + '<span class="rp-fig"><img class="rp-down" src="images/work/ringo-real-down.webp" alt="">'
+             '<img class="rp-flex" src="images/work/ringo-real-flex.webp" alt=""></span></span></button>'
+             ) if os.path.exists("images/work/ringo-real-down.webp") else ""
+
+
 AUTHOR_IMG = (f'<span class="bird-anim" role="img" aria-label="{e(work["author_portrait_alt"])}"><span class="bird-move">'
               f'<img src="images/work/author-portrait.webp" alt=""><img class="bird-blink" src="images/work/author-portrait-blink.webp" alt=""></span></span>'
               if os.path.exists("images/work/author-portrait-blink.webp") else
@@ -186,7 +194,7 @@ def index_page():
                       f'<div><strong>{e(illus["title"])}</strong><p>{e(illus["summary"])}</p><span>イラスト集を見る ›</span></div></a></div>')
     footer_link = f' ｜ <a href="{e(site_link["url"])}" target="_blank" rel="noopener">{e(site_link["title"])}</a>' if site_link else ""
     return head(f'{TITLE} | {work["author"]}', site["description"], BASE, "website") + f'''<body class="top-page"><div class="jp-shell">
-<section class="jp-hero"><img src="{cover1}" alt="{e(TITLE)} 第1巻表紙"><div class="jp-hero-right"><div class="jp-hero-text">{KICKER_HTML}<div class="jp-logo">{TITLE_HTML}</div>{CATCH_HTML}</div></div></section>
+<section class="jp-hero"><img src="{cover1}" alt="{e(TITLE)} 第1巻表紙"><div class="jp-hero-right"><div class="jp-hero-text">{KICKER_HTML}<div class="jp-logo">{TITLE_HTML}</div>{CATCH_HTML}</div>{PEEK_HTML}</div></section>
 <section class="jp-info"><h1 class="jp-title">{TITLE_HTML}</h1><div class="jp-author">{e(work["author"])}</div><div class="jp-tags"><span>オリジナル漫画</span><span>全{n_ep}話</span><span>{e(work["status"].split("・")[0])}</span></div><div class="jp-actions"><a class="jp-btn primary" href="episodes/episode{first["no"]:02d}.html">第{first["no"]}話から読む</a><a class="jp-btn" href="episodes/episode{last["no"]:02d}.html">最新話から読む</a></div></section>
 <nav class="jp-tabs" aria-label="作品メニュー"><button class="jp-tab active" data-tab="episodes">話</button><button class="jp-tab" data-tab="volumes">コミックス</button><button class="jp-tab" data-tab="about">作品情報</button></nav>
 <section id="episodes" class="jp-panel active" data-per-range="{PER_RANGE}"><div class="episode-sort-header"><span>全{n_ep}話</span><div class="sort-switch"><button type="button" class="sort-btn active" data-sort="episode" data-order="asc">1話から</button><span>|</span><button type="button" class="sort-btn" data-sort="episode" data-order="desc">最新話から</button></div></div>{ranges}<a class="latest-link" href="episodes/episode{last["no"]:02d}.html">最新話 第{last["no"]}話を読む</a><div class="episode-list">{rows}</div></section>

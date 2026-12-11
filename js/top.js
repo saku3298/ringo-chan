@@ -31,3 +31,16 @@ function setOrder(kind,order){
 document.querySelectorAll('.sort-btn[data-sort]').forEach(btn=>btn.addEventListener('click',()=>setOrder(btn.dataset.sort,btn.dataset.order)));
 document.querySelectorAll('.episode-range-btn').forEach(btn=>btn.addEventListener('click',()=>{currentEpisodeRange=[Number(btn.dataset.rangeStart),Number(btn.dataset.rangeEnd)];applyEpisodeRange()}));
 })();
+
+// りんごちゃんが顔を出す（読み込み時に1回、タップでもう一度）
+(function () {
+  var peek = document.querySelector('.ringo-peek');
+  if (!peek) return;
+  function play() {
+    peek.classList.remove('play');
+    void peek.offsetWidth;
+    peek.classList.add('play');
+  }
+  setTimeout(play, 700);
+  peek.addEventListener('click', play);
+})();
